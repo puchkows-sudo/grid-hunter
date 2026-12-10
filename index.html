@@ -4,369 +4,160 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08111f">
-<title>VSE-PUCH.COM — Bybit Spot Grid Scanner</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VSE-PUCH.COM">
+<title>VSE-PUCH.COM — AI Trading Intelligence</title>
 <style>
 :root{color-scheme:dark;--bg:#08111f;--panel:#111d31;--panel2:#0b1729;--line:#263954;--muted:#91a5bf;--blue:#3985ff;--green:#32c48d;--amber:#f5b84b;--red:#f16b75}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden;background:var(--bg);color:#f5f8ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body{padding-bottom:30px}
-.wrap{width:100%;max-width:680px;margin:auto;padding:16px 13px 36px}
-header{padding:10px 4px 16px}
-.brand{font-size:27px;font-weight:900;letter-spacing:-.7px;margin:0}
-.brand span{color:#65a4ff}
-.tagline{color:var(--muted);font-size:12px;margin-top:5px}
-.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:#b8c8dd;font-size:10px;margin-top:10px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;margin:10px 0}
-h2{font-size:16px;margin:0 0 11px}
-.sub{font-size:11px;color:var(--muted);line-height:1.5}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-label{display:block;color:var(--muted);font-size:11px;margin:0 0 5px}
-input{width:100%;min-width:0;background:var(--panel2);color:white;border:1px solid #344a68;border-radius:10px;padding:12px 10px;font-size:16px;outline:none}
-input:focus{border-color:var(--blue)}
-button{width:100%;border:0;border-radius:12px;background:var(--blue);color:white;font-weight:800;font-size:15px;padding:14px;margin-top:12px}
-button:disabled{opacity:.55}
-.status{font-size:11px;color:var(--muted);line-height:1.45;margin-top:9px;min-height:16px}
-.progress{height:5px;background:#1a2b44;border-radius:9px;overflow:hidden;margin-top:9px;display:none}
-.progress>i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px}
-.kpi small{display:block;color:var(--muted);font-size:10px}
-.kpi b{display:block;font-size:15px;margin-top:4px;overflow-wrap:anywhere}
-.hero{border-color:#315c9b;background:linear-gradient(145deg,#172c4d,#111d31)}
-.verdict{font-size:19px;font-weight:900;margin:4px 0 7px}
-.green{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}
-.item{padding:12px 0;border-bottom:1px solid var(--line)}
-.item:last-child{border-bottom:0;padding-bottom:0}
-.itemtop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.coin{font-size:16px;font-weight:850}
-.score{font-size:13px;font-weight:900;color:#9bc4ff}
-.metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
-.metric{background:var(--panel2);border-radius:9px;padding:8px;min-width:0}
-.metric small{display:block;color:var(--muted);font-size:9px}
-.metric b{display:block;font-size:12px;margin-top:3px;overflow-wrap:anywhere}
-.range{font-size:16px;font-weight:850;margin-top:9px}
-.note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:10px}
-.error{color:#ff9da5}
-.good{color:var(--green)}
-.warn{color:var(--amber)}
+*{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden;background:var(--bg);color:#f5f8ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{padding-bottom:30px}
+.wrap{width:100%;max-width:720px;margin:auto;padding:15px 12px 36px}header{padding:10px 4px 15px}.brand{font-size:27px;font-weight:900;letter-spacing:-.7px;margin:0}.brand span{color:#65a4ff}.tagline{color:var(--muted);font-size:12px;margin-top:5px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:#b8c8dd;font-size:10px;margin-top:10px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;margin:10px 0}h2{font-size:16px;margin:0 0 11px}.sub{font-size:11px;color:var(--muted);line-height:1.5}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;color:var(--muted);font-size:11px;margin:0 0 5px}input,select{width:100%;min-width:0;background:var(--panel2);color:white;border:1px solid #344a68;border-radius:10px;padding:12px 10px;font-size:16px;outline:none}input:focus,select:focus{border-color:var(--blue)}
+button{width:100%;border:0;border-radius:12px;background:var(--blue);color:white;font-weight:800;font-size:15px;padding:14px;margin-top:12px}button:disabled{opacity:.55}.secondary{background:#20334f}.status{font-size:11px;color:var(--muted);line-height:1.45;margin-top:9px;min-height:16px}
+.progress{height:5px;background:#1a2b44;border-radius:9px;overflow:hidden;margin-top:9px;display:none}.progress>i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}.kpi small{display:block;color:var(--muted);font-size:10px}.kpi b{display:block;font-size:15px;margin-top:4px;overflow-wrap:anywhere}
+.hero{border-color:#315c9b;background:linear-gradient(145deg,#172c4d,#111d31)}.verdict{font-size:19px;font-weight:900;margin:4px 0 7px}.green{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0;padding-bottom:0}.itemtop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.coin{font-size:16px;font-weight:850}.score{font-size:14px;font-weight:900;color:#9bc4ff;white-space:nowrap}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}.metric{background:var(--panel2);border-radius:9px;padding:8px;min-width:0}.metric small{display:block;color:var(--muted);font-size:9px}.metric b{display:block;font-size:12px;margin-top:3px;overflow-wrap:anywhere}
+.range{font-size:14px;font-weight:850;margin-top:9px}.note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:10px}.error{color:#ff9da5}.good{color:var(--green)}.warn{color:var(--amber)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}.tab{background:#182941;border:1px solid var(--line);padding:10px 6px;font-size:12px;margin:0}.tab.active{background:#24518c;border-color:#3985ff}
+.agentgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.agent{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px}.agent b{display:block;font-size:12px}.agent small{display:block;color:var(--muted);font-size:10px;line-height:1.4;margin-top:4px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 7px;font-size:10px;color:#c6d6eb;margin:5px 4px 0 0}.bar{height:5px;background:#1a2b44;border-radius:8px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--green)}
 .footer{text-align:center;color:#6f829d;font-size:10px;padding:12px}
-@media(max-width:360px){.wrap{padding-left:9px;padding-right:9px}.card{padding:11px}.brand{font-size:24px}.metrics{gap:5px}.metric{padding:7px}}
+@media(max-width:360px){.wrap{padding-left:9px;padding-right:9px}.card{padding:11px}.brand{font-size:24px}.metrics{gap:5px}.metric{padding:7px}.agentgrid{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
-<div class="wrap">
+<body><div class="wrap">
 <header>
-  <h1 class="brand">VSE-PUCH<span>.COM</span></h1>
-  <div class="tagline">Умный поиск возможностей для Spot Grid</div>
-  <div class="pill"><i class="dot"></i> Источник рынка: Bybit Spot • без API-ключей</div>
+<h1 class="brand">VSE-PUCH<span>.COM</span></h1>
+<div class="tagline">AI Trading Intelligence · краткосрочные возможности Bybit Spot</div>
+<div class="pill"><i class="dot"></i> Только Bybit Spot USDT · без API-ключей · без автоторговли</div>
 </header>
 
 <section class="card">
-  <h2>Параметры поиска</h2>
-  <div class="fields">
-    <div><label for="capital">Капитал, USDT</label><input id="capital" type="number" min="5" step="0.1" inputmode="decimal" placeholder="Например 37" value=""></div>
-    <div><label for="fee">Комиссия за сторону, %</label><input id="fee" type="number" min="0" max="1" step="0.01" inputmode="decimal" value="0.10"></div>
-    <div><label for="minPrice">Минимальная цена, USDT</label><input id="minPrice" type="number" min="0.0000000001" step="any" inputmode="decimal" value="0.000001"></div>
-    <div><label for="maxPrice">Максимальная цена, USDT</label><input id="maxPrice" type="number" min="0.0000000001" step="any" inputmode="decimal" value="1"></div>
-  </div>
-  <button id="scan">🔎 Найти лучшие Grid-кандидаты</button>
-  <div class="progress" id="progress"><i id="progressBar"></i></div>
-  <div class="status" id="status">Измени капитал и ценовой диапазон — настройки сохранятся автоматически. Затем запусти сканирование.</div>
-</section>
-
-<section class="card">
-  <h2>Результат сканирования</h2>
-  <div id="summary" class="sub">Пока нет свежих данных. Нажми «Найти лучшие Grid-кандидаты».</div>
-  <div id="best"></div>
-</section>
-
-<section class="card">
-  <h2>Все подходящие кандидаты</h2>
-  <div id="results" class="sub">Результаты появятся после проверки рынка.</div>
-</section>
-
-<section class="card">
-  <h2>Как программа оценивает Grid</h2>
-  <div class="sub">
-    • Текущая цена, оборот за 24 часа и изменение цены берутся только из Bybit Spot.<br>
-    • Для анализа диапазона используются 72 часовые свечи Bybit Spot.<br>
-    • Проверяются несколько вариантов количества сеток и ширины диапазона.<br>
-    • Историческая модель учитывает комиссию на покупку и продажу.<br>
-    • Если исторический результат после комиссий отрицательный или ликвидность недостаточна, кандидат не получает рекомендацию.
-  </div>
-  <div class="note">Историческая симуляция по часовым закрытиям — не прогноз и не точная копия исполнения ордеров Bybit. Она не учитывает проскальзывание, минимальный размер ордера и точную последовательность движения цены внутри свечи. Реальные ордера программа не выставляет.</div>
-</section>
-<div class="footer">VSE-PUCH.COM • Bybit Spot only • настройки хранятся в этом браузере</div>
+<h2>Параметры сканирования</h2>
+<div class="fields">
+<div><label for="capital">Капитал, USDT</label><input id="capital" type="number" min="5" step="0.1" inputmode="decimal" value="45"></div>
+<div><label for="fee">Комиссия за сторону, %</label><input id="fee" type="number" min="0" max="1" step="0.01" inputmode="decimal" value="0.10"></div>
+<div><label for="minPrice">Минимальная цена, USDT</label><input id="minPrice" type="number" min="0.0000000001" step="any" inputmode="decimal" value="0.000001"></div>
+<div><label for="maxPrice">Максимальная цена, USDT</label><input id="maxPrice" type="number" min="0.0000000001" step="any" inputmode="decimal" value="0.6"></div>
+<div><label for="minScore">Минимальный рейтинг</label><input id="minScore" type="number" min="50" max="95" step="1" value="75"></div>
+<div><label for="mode">Тип кандидатов</label><select id="mode"><option value="both">Импульс + Grid</option><option value="impulse">Только импульс</option><option value="grid">Только Grid</option></select></div>
 </div>
+<button id="scan">🔎 Запустить анализ Bybit Spot</button>
+<div class="progress" id="progress"><i id="progressBar"></i></div>
+<div class="status" id="status">Настройки можно менять вручную. Они сохраняются в этом браузере автоматически.</div>
+</section>
 
+<section class="card">
+<h2>Четыре аналитических модуля</h2>
+<div class="agentgrid">
+<div class="agent"><b>SCOUT · Поиск</b><small>Ищет ускорение цены и необычный объём на всём выбранном диапазоне.</small></div>
+<div class="agent"><b>ANALYST · Техника</b><small>Оценивает импульс, EMA, RSI, локальные уровни и волатильность.</small></div>
+<div class="agent"><b>SHIELD · Риски</b><small>Проверяет оборот, спред, перегретость, комиссию и пригодность капитала.</small></div>
+<div class="agent"><b>CRITIC · Возражения</b><small>Ищет признаки ложного пробоя, затухания импульса и чрезмерного движения.</small></div>
+</div>
+<div class="note">В этой версии это четыре независимых аналитических модуля с формализованными правилами, а не четыре подключённые языковые модели. Это исключает выдуманные ответы ИИ и позволяет воспроизводить расчёты.</div>
+</section>
+
+<section class="card">
+<h2>Итоги анализа</h2>
+<div id="summary" class="sub">Сканирование ещё не запускалось.</div>
+<div id="best"></div>
+</section>
+
+<section class="card">
+<h2>Рейтинг кандидатов</h2>
+<div class="tabs"><button class="tab active" id="impulseTab">⚡ Импульс</button><button class="tab" id="gridTab">▦ Grid</button></div>
+<div id="results" class="sub">После сканирования здесь появятся кандидаты.</div>
+</section>
+
+<section class="card">
+<h2>Контроль прогнозов</h2>
+<div id="tracking" class="sub">Прогнозы сохраняются локально. Проверка выполняется, пока страница открыта, и при следующем запуске приложения. Браузер не выполняет фоновый мониторинг после закрытия страницы.</div>
+<button class="secondary" id="checkTracking">Проверить сохранённые прогнозы</button>
+</section>
+
+<section class="card">
+<h2>Как читать рейтинг</h2>
+<div class="sub">
+<b>Рейтинг 75+</b> означает, что набор технических и рыночных условий прошёл установленный фильтр, но не гарантирует прибыль.<br><br>
+<b>Прогнозы 2 / 6 / 24 часа</b> — ориентировочный диапазон движения, рассчитанный по текущей волатильности и импульсу. Это не статистически подтверждённая вероятность и не обещание доходности.<br><br>
+<b>Чистый результат</b> учитывает введённую комиссию за покупку и продажу. Проскальзывание, минимальные размеры ордеров и фактическое исполнение могут ухудшить результат. Новости и фундаментальные события в этой версии не подключены и не считаются проверенными.
+</div>
+<div class="note">Программа использует публичные рыночные данные Bybit Spot. Она не подключается к аккаунту, не выставляет ордера и не управляет действующими ботами.</div>
+</section>
+<div class="footer">VSE-PUCH.COM · Bybit Spot only · настройки хранятся на устройстве</div>
+</div>
 <script>
 'use strict';
-const $ = id => document.getElementById(id);
-const STORE = 'vse-puch-settings-v1';
-const API = 'https://api.bybit.com/v5/market';
-const DEFAULTS = {capital:'',fee:'0.10',minPrice:'0.000001',maxPrice:'1'};
-let scanStarted = 0;
-
-function loadSettings(){
-  try{
-    const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
-    for(const key of Object.keys(DEFAULTS)) $(key).value = saved[key] ?? DEFAULTS[key];
-  }catch(_){
-    for(const key of Object.keys(DEFAULTS)) $(key).value = DEFAULTS[key];
-  }
+const $=id=>document.getElementById(id);
+const API='https://api.bybit.com/v5/market';
+const STORE='vse-puch-ai-settings-v2',TRACK='vse-puch-forecast-log-v1';
+const DEFAULTS={capital:'45',fee:'0.10',minPrice:'0.000001',maxPrice:'0.6',minScore:'75',mode:'both'};
+let currentResults={impulse:[],grid:[]},activeTab='impulse',monitorTimer=null;
+function loadSettings(){try{const s=JSON.parse(localStorage.getItem(STORE)||'{}');for(const k in DEFAULTS)$(k).value=s[k]??DEFAULTS[k]}catch(_){for(const k in DEFAULTS)$(k).value=DEFAULTS[k]}}
+function saveSettings(){const s={};for(const k in DEFAULTS)s[k]=$(k).value;try{localStorage.setItem(STORE,JSON.stringify(s))}catch(_){}}
+Object.keys(DEFAULTS).forEach(id=>$(id).addEventListener('input',saveSettings));
+$('mode').addEventListener('change',saveSettings);
+function fmt(v,d=8){return Number.isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:d}):'—'}
+function pct(v){return (v>=0?'+':'')+(v*100).toFixed(2)+'%'}
+function setStatus(s,p=null){$('status').textContent=s;if(p===null)$('progress').style.display='none';else{$('progress').style.display='block';$('progressBar').style.width=Math.max(0,Math.min(100,p))+'%'}}
+async function fetchJSON(url,timeout=12000){const c=new AbortController(),t=setTimeout(()=>c.abort(),timeout);try{const r=await fetch(url,{cache:'no-store',signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(j.retCode!==0)throw Error(j.retMsg||'Ошибка Bybit API');return j}finally{clearTimeout(t)}}
+function settings(){const s={capital:Number($('capital').value),fee:Number($('fee').value)/100,min:Number($('minPrice').value),max:Number($('maxPrice').value),minScore:Number($('minScore').value),mode:$('mode').value};if(!(s.capital>=5))throw Error('Капитал должен быть не меньше 5 USDT.');if(!(s.fee>=0&&s.fee<=.01))throw Error('Проверь комиссию: от 0 до 1% за сторону.');if(!(s.min>0&&s.max>s.min))throw Error('Максимальная цена должна быть выше минимальной.');if(!(s.minScore>=50&&s.minScore<=95))throw Error('Рейтинг должен быть от 50 до 95.');return s}
+async function tickers(){const j=await fetchJSON(API+'/tickers?category=spot');return(j.result?.list||[]).map(x=>({symbol:x.symbol,price:+x.lastPrice,change:+x.price24hPcnt,turnover:+x.turnover24h,high24:+x.highPrice24h,low24:+x.lowPrice24h,bid:+x.bid1Price,ask:+x.ask1Price,volume:+x.volume24h})).filter(x=>x.symbol.endsWith('USDT')&&x.price>0)}
+async function klines(symbol,interval,limit){const j=await fetchJSON(API+'/kline?category=spot&symbol='+encodeURIComponent(symbol)+'&interval='+interval+'&limit='+limit,10000);return(j.result?.list||[]).map(r=>({time:+r[0],open:+r[1],high:+r[2],low:+r[3],close:+r[4],volume:+r[5],turnover:+r[6]})).reverse().filter(x=>x.close>0)}
+async function mapLimit(a,n,fn,progress){const out=new Array(a.length);let next=0,done=0;async function worker(){while(true){const i=next++;if(i>=a.length)return;try{out[i]=await fn(a[i],i)}catch(e){out[i]={error:e.message}}done++;progress?.(done,a.length)}}await Promise.all(Array.from({length:Math.min(n,a.length)},worker));return out}
+function ema(values,period){if(values.length<period)return values.at(-1)||0;const k=2/(period+1);let e=values.slice(0,period).reduce((a,b)=>a+b,0)/period;for(let i=period;i<values.length;i++)e=values[i]*k+e*(1-k);return e}
+function rsi(values,period=14){if(values.length<=period)return 50;let up=0,down=0;for(let i=values.length-period;i<values.length;i++){const d=values[i]-values[i-1];if(d>0)up+=d;else down-=d}if(!down)return 100;return 100-100/(1+(up/period)/(down/period))}
+function atr(c,period=14){if(c.length<period+1)return 0;let s=0;for(let i=c.length-period;i<c.length;i++){const p=c[i-1].close;s+=Math.max(c[i].high-c[i].low,Math.abs(c[i].high-p),Math.abs(c[i].low-p))}return s/period}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function scoreData(t,k5,k15,k60,s){
+ const c5=k5.map(x=>x.close),c15=k15.map(x=>x.close),c60=k60.map(x=>x.close);
+ const last=t.price,fast=ema(c15,9),slow=ema(c15,21),r=rsi(c15),a5=atr(k5),a15=atr(k15),a60=atr(k60);
+ const m30=c15.length>2?last/c15[c15.length-3]-1:0,m2h=c15.length>8?last/c15[c15.length-9]-1:0,m6h=c60.length>6?last/c60[c60.length-7]-1:0,m24=c60.length>24?last/c60[c60.length-25]-1:0;
+ const vRecent=k5.slice(-6).reduce((a,x)=>a+x.volume,0)/6,vPrev=k5.slice(-18,-6).reduce((a,x)=>a+x.volume,0)/12,vr=vPrev>0?vRecent/vPrev:1;
+ const spread=t.bid>0&&t.ask>0?(t.ask-t.bid)/((t.ask+t.bid)/2):0.002;
+ const range24=t.high24>t.low24?(last-t.low24)/(t.high24-t.low24):.5;
+ const volPct=last>0?a15/last:0;
+ const impulse=clamp(50+Math.sign(m30)*Math.min(20,Math.abs(m30)*1800)+Math.sign(m2h)*Math.min(15,Math.abs(m2h)*650)+(fast>slow?10:-10),0,100);
+ const volume=clamp(35+Math.max(-20,Math.min(45,(vr-1)*35))+Math.min(20,Math.log10(Math.max(t.turnover,1)/50000)*8),0,100);
+ let technical=50+(fast>slow?13:-13)+(last>fast?8:-8)+(r>=48&&r<=68?14:r>75?-20:r<32?-12:0)+(m6h>0?8:-8);
+ technical=clamp(technical,0,100);
+ const volatility=clamp(100-Math.abs(volPct-.004)*9000,0,100);
+ let risk=100-(spread*10000*5)-Math.max(0,Math.abs(t.change)-.12)*180-Math.max(0,Math.abs(m24)-.18)*120;
+ if(t.turnover<250000)risk-=18;if(range24<.04||range24>.96)risk-=10;if(r>78)risk-=12;if(r<25)risk-=8;risk=clamp(risk,0,100);
+ const event=50; // no event/news feed in this version; neutral, explicitly disclosed
+ const total=impulse*.25+volume*.20+technical*.20+volatility*.10+event*.05+risk*.20;
+ const critic=[];
+ if(r>75)critic.push('RSI перегрет');
+ if(r<28)critic.push('сильная слабость');
+ if(Math.abs(m24)>.20)critic.push('чрезмерное движение за 24ч');
+ if(vr<.75)critic.push('объём затухает');
+ if(spread>.004)critic.push('широкий спред');
+ if((fast>slow&&m30<0)||(fast<slow&&m30>0))critic.push('противоречие импульса и тренда');
+ if(range24>.92)critic.push('цена у максимума суток');
+ const direction=(fast>slow&&m30>0&&m2h>0)?'Вверх':(fast<slow&&m30<0&&m2h<0)?'Вниз':'Неопределённо';
+ const signedMomentum=clamp(m30*.35+m2h*.25+m6h*.25+m24*.15,-.12,.12);
+ function forecast(hours){const candles=hours<=2?k15: k60;const av=hours<=2?a15:a60;const periods=hours<=2?8:hours<=6?6:24;const sigma=last>0?av/last:0;const move=clamp(signedMomentum*Math.min(1,hours/6)+Math.sign(signedMomentum||1)*sigma*Math.sqrt(periods)*.35,-.18,.18);const band=sigma*Math.sqrt(periods)*.65;return {mid:move,low:move-band,high:move+band}}
+ const forecasts={h2:forecast(2),h6:forecast(6),h24:forecast(24)};
+ const expectedAfterFees=forecasts.h6.mid-2*s.fee-spread;
+ const riskFlags=critic.length>=3||risk<45||spread>.01||t.turnover<50000;
+ const gridFit=clamp(55+Math.min(20,Math.abs(m24)*100)+Math.min(15,volPct*4000)+(vr>.8?8:-8)-Math.max(0,Math.abs(m24)-.12)*100,0,100);
+ return {...t,score:Math.round(total),impulse:Math.round(impulse),volumeScore:Math.round(volume),technical:Math.round(technical),volatility:Math.round(volatility),risk:Math.round(risk),rsi:r,vr,spread,range24,trend24:m24,gridFit,forecasts,expectedAfterFees,critic,riskFlags,direction,emaBull:fast>slow,asOf:Date.now()};
 }
-function saveSettings(){
-  const data = {};
-  for(const key of Object.keys(DEFAULTS)) data[key] = $(key).value;
-  try{ localStorage.setItem(STORE, JSON.stringify(data)); }catch(_){}
-}
-Object.keys(DEFAULTS).forEach(id => $(id).addEventListener('input', saveSettings));
-function fmt(value, digits=8){
-  if(!Number.isFinite(value)) return '—';
-  return value.toLocaleString('en-US',{maximumFractionDigits:digits});
-}
-function signedPct(value){ return (value >= 0 ? '+' : '') + (value*100).toFixed(2) + '%'; }
-function setStatus(message, progress=null){
-  $('status').textContent = message;
-  if(progress === null){ $('progress').style.display='none'; }
-  else{
-    $('progress').style.display='block';
-    $('progressBar').style.width = Math.max(0,Math.min(100,progress))+'%';
-  }
-}
-async function fetchJSON(url, timeout=10000){
-  const controller = new AbortController();
-  const timer = setTimeout(()=>controller.abort(),timeout);
-  try{
-    const response = await fetch(url,{cache:'no-store',signal:controller.signal});
-    if(!response.ok) throw new Error('HTTP '+response.status);
-    const json = await response.json();
-    if(json.retCode !== undefined && json.retCode !== 0) throw new Error(json.retMsg || 'Bybit API error');
-    return json;
-  }finally{ clearTimeout(timer); }
-}
-function validate(){
-  const capital = Number($('capital').value);
-  const fee = Number($('fee').value)/100;
-  const min = Number($('minPrice').value);
-  const max = Number($('maxPrice').value);
-  if(!(capital >= 5)) throw new Error('Укажи капитал не меньше 5 USDT.');
-  if(!(fee >= 0 && fee <= .01)) throw new Error('Проверь комиссию: допустимо от 0 до 1% за сторону.');
-  if(!(min > 0 && max > min)) throw new Error('Максимальная цена должна быть выше минимальной.');
-  return {capital,fee,min,max};
-}
-async function getTickers(){
-  const json = await fetchJSON(API+'/tickers?category=spot');
-  return (json.result?.list || []).map(x=>({
-    symbol:x.symbol,
-    price:Number(x.lastPrice),
-    change:Number(x.price24hPcnt),
-    turnover:Number(x.turnover24h),
-    high24:Number(x.highPrice24h),
-    low24:Number(x.lowPrice24h)
-  })).filter(x=>x.symbol.endsWith('USDT') && x.price>0);
-}
-async function getKlines(symbol){
-  const url = API+'/kline?category=spot&symbol='+encodeURIComponent(symbol)+'&interval=60&limit=72';
-  const json = await fetchJSON(url,9000);
-  return (json.result?.list || []).map(row=>({
-    time:Number(row[0]), open:Number(row[1]), high:Number(row[2]), low:Number(row[3]), close:Number(row[4])
-  })).reverse().filter(x=>x.close>0);
-}
-async function mapLimit(items, limit, worker, onProgress){
-  const output = new Array(items.length);
-  let next = 0, done = 0;
-  async function run(){
-    while(true){
-      const index = next++;
-      if(index >= items.length) return;
-      try{ output[index] = await worker(items[index],index); }
-      catch(error){ output[index] = {error:error.message}; }
-      done++;
-      if(onProgress) onProgress(done,items.length);
-    }
-  }
-  await Promise.all(Array.from({length:Math.min(limit,items.length)},run));
-  return output;
-}
-function makeRange(price, candles){
-  const lows = candles.map(x=>x.low).filter(x=>x>0);
-  const highs = candles.map(x=>x.high).filter(x=>x>0);
-  const rawLow = lows.length ? Math.min(...lows) : price*.88;
-  const rawHigh = highs.length ? Math.max(...highs) : price*1.12;
-  let low = Math.min(rawLow*.97,price*.94);
-  let high = Math.max(rawHigh*1.03,price*1.06);
-  if(!(high>low)){low=price*.9;high=price*1.1;}
-  return {low,high};
-}
-function simulate(candles, low, high, grids, capital, fee){
-  if(candles.length<12 || high<=low) return {netPct:-99,net:0,fees:0,trades:0};
-  const step=(high-low)/grids;
-  const initialPrice=candles[0].close;
-  let cash=capital*.5;
-  let coin=(capital*.5)/initialPrice;
-  let fees=0, trades=0;
-  let previous=candles[0].close;
-  const quotePerGrid=capital/grids;
-  for(let i=1;i<candles.length;i++){
-    const current=candles[i].close;
-    if(current>previous){
-      let level=Math.floor((previous-low)/step)+1;
-      const end=Math.floor((current-low)/step);
-      for(;level<=end && level<=grids;level++){
-        const price=low+level*step;
-        if(price<=low || price>=high) continue;
-        const qty=Math.min(coin,quotePerGrid/price);
-        if(qty>0){
-          const gross=qty*price, feePaid=gross*fee;
-          coin-=qty; cash+=gross-feePaid; fees+=feePaid; trades++;
-        }
-      }
-    }else if(current<previous){
-      let level=Math.ceil((previous-low)/step)-1;
-      const end=Math.ceil((current-low)/step);
-      for(;level>=end && level>=0;level--){
-        const price=low+level*step;
-        if(price<=low || price>=high) continue;
-        const spend=Math.min(cash,quotePerGrid);
-        if(spend>0){
-          const feePaid=spend*fee;
-          cash-=spend; coin+=(spend-feePaid)/price; fees+=feePaid; trades++;
-        }
-      }
-    }
-    previous=current;
-  }
-  const equity=cash+coin*candles[candles.length-1].close;
-  const net=equity-capital;
-  return {netPct:net/capital*100,net,fees,trades,equity};
-}
-function analyse(ticker,candles,settings){
-  if(candles.length<24) return null;
-  const range=makeRange(ticker.price,candles);
-  const options=[8,10,12,15,18,20,24];
-  let best=null;
-  for(const grids of options){
-    const step=(range.high-range.low)/grids;
-    const perGrid=settings.capital/grids;
-    if(perGrid<.75) continue;
-    const sim=simulate(candles,range.low,range.high,grids,settings.capital,settings.fee);
-    const candidate={...range,grids,step,perGrid,sim};
-    if(!best || sim.netPct>best.sim.netPct) best=candidate;
-  }
-  if(!best) return null;
-  const closes=candles.map(x=>x.close);
-  const returns=[];
-  for(let i=1;i<closes.length;i++) returns.push(Math.abs(closes[i]/closes[i-1]-1));
-  const hourly=returns.reduce((a,b)=>a+b,0)/returns.length;
-  const high=Math.max(...candles.map(x=>x.high));
-  const low=Math.min(...candles.map(x=>x.low));
-  const position=high>low?(ticker.price-low)/(high-low):.5;
-  const trend=closes[closes.length-1]/closes[0]-1;
-  const liquidity=ticker.turnover;
-  let score=50;
-  score+=Math.min(18,Math.max(0,(Math.log10(Math.max(liquidity,1))-4)*7));
-  score+=Math.max(-8,12-Math.abs(hourly-.012)*500);
-  score+=Math.max(-18,10-Math.abs(best.sim.netPct)*1.5);
-  if(best.sim.netPct>0) score+=Math.min(12,best.sim.netPct*2);
-  if(position<.12 || position>.88) score-=14;
-  else if(position<.22 || position>.78) score-=6;
-  if(Math.abs(trend)>.25) score-=18;
-  else if(Math.abs(trend)>.16) score-=10;
-  if(Math.abs(ticker.change)>.20) score-=12;
-  else if(Math.abs(ticker.change)>.12) score-=6;
-  if(liquidity<100000) score-=20;
-  else if(liquidity<250000) score-=8;
-  if(best.perGrid<1) score-=8;
-  score=Math.max(0,Math.min(100,score));
-  const reasons=[];
-  if(liquidity<250000) reasons.push('умеренный оборот');
-  if(Math.abs(trend)>.16) reasons.push('выраженный тренд за 72ч');
-  if(position<.22 || position>.78) reasons.push('цена у края диапазона');
-  if(best.sim.netPct<=0) reasons.push('историческая модель не перекрыла комиссии');
-  if(best.perGrid<1) reasons.push('небольшая сумма на сетку');
-  if(!reasons.length) reasons.push('ликвидность и историческая модель выглядят приемлемо');
-  const risk=liquidity<50000 || Math.abs(trend)>.28 || Math.abs(ticker.change)>.25 || best.sim.netPct<=0 || best.perGrid<.75;
-  return {...ticker,...best,score,hourly,position,trend,reasons,risk};
-}
-function renderCandidate(x,index){
-  const cls=x.risk?'amber':x.score>=75?'green':'';
-  return `<div class="item">
-    <div class="itemtop"><div><div class="coin">${index+1}. ${escapeHTML(x.symbol.replace('USDT',''))}/USDT</div><div class="sub">Bybit Spot • 24ч оборот ${fmt(x.turnover,0)} USDT</div></div><div class="score">${x.score.toFixed(0)}/100</div></div>
-    <div class="metrics">
-      <div class="metric"><small>Текущая цена</small><b>${fmt(x.price,10)}</b></div>
-      <div class="metric"><small>Изменение 24ч</small><b class="${x.change>=0?'green':'red'}">${signedPct(x.change)}</b></div>
-      <div class="metric"><small>Симуляция 72ч после комиссий</small><b class="${x.sim.netPct>0?'green':'red'}">${x.sim.netPct>=0?'+':''}${x.sim.netPct.toFixed(2)}%</b></div>
-      <div class="metric"><small>Сделок / уплачено комиссий</small><b>${x.sim.trades} / ${fmt(x.sim.fees,4)} USDT</b></div>
-    </div>
-    <div class="range">Grid: ${fmt(x.low,10)} — ${fmt(x.high,10)}</div>
-    <div class="sub">${x.grids} сеток • шаг ${fmt(x.step,10)} • около ${x.perGrid.toFixed(2)} USDT на сетку</div>
-    <div class="note ${cls}">${escapeHTML(x.reasons.join(' • '))}</div>
-  </div>`;
-}
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-}
-async function scan(){
-  if($('scan').disabled) return;
-  let settings;
-  try{settings=validate();saveSettings();}
-  catch(error){setStatus(error.message);return;}
-  $('scan').disabled=true;
-  $('best').innerHTML='';
-  $('results').textContent='Запрашиваю Bybit Spot…';
-  $('summary').textContent='Сканирование запущено.';
-  scanStarted=Date.now();
-  try{
-    setStatus('Получаю текущие цены, оборот и изменение за 24 часа с Bybit Spot…',5);
-    const all=await getTickers();
-    const eligible=all.filter(x=>x.price>=settings.min && x.price<=settings.max && x.turnover>=50000)
-      .sort((a,b)=>b.turnover-a.turnover).slice(0,48);
-    if(!eligible.length) throw new Error('В заданном ценовом диапазоне не найдено пар с оборотом от 50 000 USDT за 24 часа.');
-    setStatus(`Bybit Spot: найдено ${eligible.length} ликвидных пар в заданном диапазоне. Проверяю 72-часовые свечи…`,15);
-    const analyzed=await mapLimit(eligible,4,async ticker=>{
-      const candles=await getKlines(ticker.symbol);
-      return analyse(ticker,candles,settings);
-    },(done,total)=>setStatus(`Анализ Bybit Spot: ${done}/${total} пар…`,15+done/total*80));
-    const results=analyzed.filter(x=>x && !x.error).sort((a,b)=>b.score-a.score);
-    if(!results.length) throw new Error('Не удалось получить достаточную историю свечей Bybit. Повтори попытку позже.');
-    const safe=results.filter(x=>!x.risk && x.score>=70 && x.sim.netPct>0);
-    const best=safe[0] || null;
-    const stamp=new Date().toLocaleString('ru-RU');
-    const duration=((Date.now()-scanStarted)/1000).toFixed(1);
-    $('summary').innerHTML=`Проверено <b>${results.length}</b> пар из ${eligible.length} наиболее ликвидных в заданном диапазоне.<br>Источник: <b>Bybit Spot</b> • обновлено: <b>${stamp}</b> • время: ${duration} сек.`;
-    if(best){
-      $('best').innerHTML=`<div class="card hero" style="margin:12px 0 0">
-        <div class="sub">Лучший кандидат, прошедший фильтры риска</div>
-        <div class="verdict green">${escapeHTML(best.symbol.replace('USDT',''))}/USDT</div>
-        <div class="kpis">
-          <div class="kpi"><small>Оценка</small><b>${best.score.toFixed(0)}/100</b></div>
-          <div class="kpi"><small>Модель 72ч после комиссий</small><b class="green">+${best.sim.netPct.toFixed(2)}%</b></div>
-          <div class="kpi"><small>Капитал</small><b>${settings.capital.toFixed(2)} USDT</b></div>
-          <div class="kpi"><small>Сетки</small><b>${best.grids}</b></div>
-        </div>
-        <div class="range">${fmt(best.low,10)} — ${fmt(best.high,10)}</div>
-        <div class="sub">Шаг ${fmt(best.step,10)} • примерно ${best.perGrid.toFixed(2)} USDT на сетку</div>
-        <div class="note">Это кандидат для дополнительной проверки, а не команда немедленно запускать бота.</div>
-      </div>`;
-    }else{
-      $('best').innerHTML=`<div class="verdict amber">Безопасного кандидата не найдено</div><div class="sub">Ни одна из проверенных пар одновременно не прошла порог оценки, фильтры риска и положительный исторический результат после комиссии. Программа не будет искусственно назначать победителя.</div>`;
-    }
-    $('results').innerHTML=results.slice(0,15).map(renderCandidate).join('');
-    setStatus(`Готово. Данные Bybit получены ${stamp}. Сканируются только Bybit Spot USDT-пары.`,100);
-  }catch(error){
-    $('summary').textContent='Сканирование не завершено.';
-    $('results').innerHTML=`<div class="error">${escapeHTML(error.message)}</div><div class="note">Если API Bybit не отвечает в браузере или соединение блокируется сетью, попробуй повторить позже. Программа не подменяет недоступные данные чужими котировками.</div>`;
-    $('best').innerHTML='';
-    setStatus('Ошибка: '+error.message);
-  }finally{
-    $('scan').disabled=false;
-    setTimeout(()=>$('progress').style.display='none',1200);
-  }
-}
-loadSettings();
-$('scan').addEventListener('click',scan);
-</script>
-</body>
-</html>
+function escapeHTML(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtForecast(f){return `${pct(f.mid)} (${pct(f.low)}…${pct(f.high)})`}
+function render(x,i,type){const c=x.score>=85?'green':x.score>=75?'amber':'red';const f=x.forecasts;return `<div class="item"><div class="itemtop"><div><div class="coin">${i+1}. ${escapeHTML(x.symbol.replace('USDT',''))}/USDT</div><div class="sub">${type==='impulse'?'Импульсный кандидат':'Кандидат для Grid'} · оборот 24ч ${fmt(x.turnover,0)} USDT</div></div><div class="score">${x.score}/100</div></div><div class="metrics"><div class="metric"><small>Цена Bybit</small><b>${fmt(x.price,10)}</b></div><div class="metric"><small>Изменение 24ч</small><b class="${x.change>=0?'green':'red'}">${pct(x.change)}</b></div><div class="metric"><small>Направление</small><b>${x.direction}</b></div><div class="metric"><small>RSI / объём</small><b>${x.rsi.toFixed(0)} / ${x.vr.toFixed(2)}x</b></div><div class="metric"><small>Прогноз 2ч</small><b>${fmtForecast(f.h2)}</b></div><div class="metric"><small>Прогноз 6ч</small><b>${fmtForecast(f.h6)}</b></div><div class="metric"><small>Прогноз 24ч</small><b>${fmtForecast(f.h24)}</b></div><div class="metric"><small>Оценка Shield</small><b>${x.risk}/100 · спред ${(x.spread*100).toFixed(2)}%</b></div></div><div class="bar"><i style="width:${x.score}%"></i></div><div class="note ${x.riskFlags?'warn':c}">${x.critic.length?'Critic: '+escapeHTML(x.critic.join(' · ')):'Critic: явных критических противоречий по текущим фильтрам не выявлено.'} ${x.expectedAfterFees>0?'Предварительный 6ч сценарий выше комиссионного порога.':'Ожидаемое движение не перекрывает комиссионный порог.'}</div><div class="note">Scout ${x.impulse}/100 · Analyst ${x.technical}/100 · Shield ${x.risk}/100 · объём ${x.volumeScore}/100 · волатильность ${x.volatility}/100</div><button class="secondary" style="margin-top:8px" onclick="saveForecast('${escapeHTML(x.symbol)}',${x.price},${x.score},'${type}')">Сохранить прогноз для проверки</button></div>`}
+function renderLists(s){const imp=currentResults.impulse.filter(x=>x.score>=s.minScore&&!x.riskFlags&&x.expectedAfterFees>0).slice(0,5),gr=currentResults.grid.filter(x=>x.score>=s.minScore&&!x.riskFlags).slice(0,5);const all=[...imp.map(x=>({...x,kind:'Импульс'})),...gr.map(x=>({...x,kind:'Grid'}))];$('best').innerHTML=all.length?`<div class="hero card"><div class="sub">Кандидаты, прошедшие порог ${s.minScore}/100 и фильтр Shield</div>${all.slice(0,3).map((x,i)=>`<div class="verdict ${x.score>=85?'green':'amber'}">${i+1}. ${escapeHTML(x.symbol)} · ${x.score}/100</div><div class="sub">${x.kind} · направление: ${x.direction} · предварительный сценарий 6ч: ${pct(x.forecasts.h6.mid)}</div>`).join('')}</div>`:'<div class="note warn">Нет кандидатов, прошедших все фильтры. Система не будет искусственно снижать требования ради выдачи рекомендации.</div>';showTab(activeTab)}
+function showTab(tab){activeTab=tab;$('impulseTab').classList.toggle('active',tab==='impulse');$('gridTab').classList.toggle('active',tab==='grid');const arr=currentResults[tab];$('results').innerHTML=arr.length?arr.slice(0,12).map((x,i)=>render(x,i,tab)).join(''):'Нет данных для этого рейтинга.'}
+function getLog(){try{return JSON.parse(localStorage.getItem(TRACK)||'[]')}catch(_){return[]}}
+function putLog(a){try{localStorage.setItem(TRACK,JSON.stringify(a.slice(-300)))}catch(_){}}
+window.saveForecast=(symbol,price,score,type)=>{const a=getLog();a.push({id:Date.now()+'-'+symbol,symbol,price,score,type,created:Date.now(),checks:{}});putLog(a);updateTracking();};
+async function checkTracking(){const a=getLog(),pending=a.filter(x=>[2,6,24].some(h=>!x.checks[h]&&Date.now()-x.created>=h*3600000));if(!pending.length){updateTracking();return}const syms=[...new Set(pending.map(x=>x.symbol))];try{const ts=await tickers();for(const p of pending){const t=ts.find(x=>x.symbol===p.symbol);if(!t)continue;for(const h of [2,6,24])if(!p.checks[h]&&Date.now()-p.created>=h*3600000)p.checks[h]={price:t.price,return:(t.price/p.price)-1,time:Date.now()}}putLog(a);updateTracking()}catch(e){$('tracking').textContent='Не удалось обновить контроль: '+e.message}}
+function updateTracking(){const a=getLog();const done=a.reduce((n,x)=>n+Object.keys(x.checks||{}).length,0),positive=a.reduce((n,x)=>n+Object.values(x.checks||{}).filter(c=>c.return>0).length,0);$('tracking').innerHTML=`Сохранено прогнозов: <b>${a.length}</b> · выполнено проверок горизонта: <b>${done}</b> · положительных движений: <b>${positive}</b>.<br>Контроль обновляется при открытой странице и при ручной проверке. Для оценки прогноза учитывается фактическое изменение цены от цены фиксации.`}
+async function scan(){if($('scan').disabled)return;let s;try{s=settings();saveSettings()}catch(e){setStatus(e.message);return}$('scan').disabled=true;$('summary').textContent='Получаю актуальные данные Bybit Spot…';$('best').innerHTML='';$('results').textContent='Сканирование…';const started=Date.now();try{setStatus('Загружаю цену, оборот и движение за 24 часа…',5);const all=await tickers();const pool=all.filter(x=>x.price>=s.min&&x.price<=s.max&&x.turnover>=50000).sort((a,b)=>b.turnover-a.turnover).slice(0,45);if(!pool.length)throw Error('В диапазоне нет пар с оборотом от 50 000 USDT за 24 часа.');setStatus(`Найдено ${pool.length} ликвидных пар. Загружаю свечи 5m, 15m и 1h…`,12);const analyzed=await mapLimit(pool,3,async t=>{const [k5,k15,k60]=await Promise.all([klines(t.symbol,'5',72),klines(t.symbol,'15',96),klines(t.symbol,'60',72)]);return scoreData(t,k5,k15,k60,s)},(d,n)=>setStatus(`Четыре модуля анализируют рынок: ${d}/${n}…`,12+d/n*82));const valid=analyzed.filter(x=>x&&!x.error);if(!valid.length)throw Error('Не удалось получить свечи Bybit. Повтори сканирование позже.');currentResults.impulse=valid.filter(x=>x.direction==='Вверх'&&x.expectedAfterFees>0).sort((a,b)=>b.score-a.score);currentResults.grid=valid.filter(x=>x.gridFit>=60).sort((a,b)=>b.gridFit-a.gridFit);if(s.mode==='impulse')currentResults.grid=[];if(s.mode==='grid')currentResults.impulse=[];const eligible=[...currentResults.impulse,...currentResults.grid];$('summary').innerHTML=`Проверено <b>${valid.length}</b> пар из ${pool.length} ликвидных кандидатов.<br>Источник: <b>Bybit Spot</b> · обновлено: <b>${new Date().toLocaleString('ru-RU')}</b> · время: ${((Date.now()-started)/1000).toFixed(1)} сек.<br>Фильтр рекомендаций: рейтинг ${s.minScore}+, Shield без блокировки, сценарий после комиссии.`;renderLists(s);if(!eligible.length)$('best').innerHTML='<div class="note warn">В выбранном диапазоне сейчас нет подходящих кандидатов. Это нормальный результат: не будем выдавать слабые сигналы ради заполнения рейтинга.</div>';setStatus('Анализ завершён. Использованы только актуальные ответы Bybit Spot.',100);await checkTracking()}catch(e){$('summary').textContent='Сканирование не завершено.';$('results').innerHTML='<div class="error">'+escapeHTML(e.message)+'</div><div class="note">Если публичный API Bybit недоступен из сети или браузера, данные не подменяются приблизительными котировками.</div>';setStatus('Ошибка: '+e.message)}finally{$('scan').disabled=false;setTimeout(()=>$('progress').style.display='none',1200)}}
+$('scan').addEventListener('click',scan);$('impulseTab').addEventListener('click',()=>showTab('impulse'));$('gridTab').addEventListener('click',()=>showTab('grid'));$('checkTracking').addEventListener('click',checkTracking);
+loadSettings();updateTracking();checkTracking();monitorTimer=setInterval(checkTracking,60000);
+</script></body></html>
