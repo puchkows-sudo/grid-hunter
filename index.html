@@ -1,174 +1,372 @@
-
 <!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080d19">
-<title>Hanter 3</title>
+<meta name="theme-color" content="#08111f">
+<title>VSE-PUCH.COM — Bybit Spot Grid Scanner</title>
 <style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#111d31;--panel2:#0b1729;--line:#263954;--muted:#91a5bf;--blue:#3985ff;--green:#32c48d;--amber:#f5b84b;--red:#f16b75}
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
-body{background:#080d19;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.wrap{width:100%;max-width:620px;margin:auto;padding:14px 12px 42px}
-.head{padding:6px 3px 10px}.head h1{font-size:27px;margin:0}.sub{color:#8fa0ba;font-size:12px;margin-top:4px}
-.card{background:#121a2d;border:1px solid #27334d;border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 8px 25px #0002}
-.hero{border-color:#315ba8;background:linear-gradient(145deg,#152446,#11192b)}
-h2{font-size:27px;margin:4px 0}.eyebrow{font-size:11px;color:#8fa0ba;text-transform:uppercase;letter-spacing:.08em}
-.muted,.small{color:#91a0b8}.small{font-size:11px}.bigscore{font-size:41px;font-weight:850}
-.pill{display:inline-block;padding:4px 8px;border-radius:9px;font-weight:750;font-size:11px;background:#26344e}
-.good{background:#14532d}.warn{background:#713f12}.bad{background:#7f1d1d}
-.metric{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #26304a;font-size:13px}
-.metric:last-child{border:0}.metric span:first-child{color:#91a0b8}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.field label{display:block;color:#8fa0ba;font-size:10px;margin-bottom:4px}
-select{width:100%;}input{width:100%;min-width:0;padding:10px;border-radius:10px;border:1px solid #334155;background:#0c1425;color:white;font-size:15px}
-button{width:100%;border:0;border-radius:12px;padding:13px;background:#2563eb;color:#fff;font-size:15px;font-weight:750;margin-top:10px}
-button:disabled{opacity:.55}.status{margin-top:8px;font-size:11px;color:#8fa0ba}
-.section-title{font-size:16px;font-weight:800;margin:0 0 9px}
-.kpi{display:grid;grid-template-columns:1fr 1fr;gap:7px}.kpi>div{background:#0c1425;border:1px solid #26344e;border-radius:12px;padding:9px}
-.kpi b{display:block;font-size:16px;margin-top:3px}.kpi span{font-size:10px;color:#8fa0ba}
-.reason{font-size:12px;line-height:1.45;margin:7px 0}.decision{font-weight:850;font-size:16px;margin:5px 0 10px}
-.range{font-size:21px;font-weight:850;margin:4px 0}.note{font-size:11px;line-height:1.45;color:#8fa0ba}
-table{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed}
-th,td{padding:7px 3px;border-bottom:1px solid #26304a;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-th{color:#8fa0ba}.rowtop{background:#18233b}.rank{font-weight:800}
-@media(max-width:380px){.wrap{padding-left:9px;padding-right:9px}.card{padding:12px}.head h1{font-size:24px}.bigscore{font-size:37px}.range{font-size:18px}table{font-size:10px}}
-
-.news-list{margin-top:8px}.news-item{padding:8px 0;border-bottom:1px solid #26304a}
-.news-item:last-child{border:0}.news-item a{color:#dbeafe;text-decoration:none;font-size:12px;line-height:1.35}
-.news-meta{font-size:10px;color:#7f8da5;margin-top:3px}.news-risk{font-weight:800}
+html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden;background:var(--bg);color:#f5f8ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{padding-bottom:30px}
+.wrap{width:100%;max-width:680px;margin:auto;padding:16px 13px 36px}
+header{padding:10px 4px 16px}
+.brand{font-size:27px;font-weight:900;letter-spacing:-.7px;margin:0}
+.brand span{color:#65a4ff}
+.tagline{color:var(--muted);font-size:12px;margin-top:5px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:#b8c8dd;font-size:10px;margin-top:10px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;margin:10px 0}
+h2{font-size:16px;margin:0 0 11px}
+.sub{font-size:11px;color:var(--muted);line-height:1.5}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;color:var(--muted);font-size:11px;margin:0 0 5px}
+input{width:100%;min-width:0;background:var(--panel2);color:white;border:1px solid #344a68;border-radius:10px;padding:12px 10px;font-size:16px;outline:none}
+input:focus{border-color:var(--blue)}
+button{width:100%;border:0;border-radius:12px;background:var(--blue);color:white;font-weight:800;font-size:15px;padding:14px;margin-top:12px}
+button:disabled{opacity:.55}
+.status{font-size:11px;color:var(--muted);line-height:1.45;margin-top:9px;min-height:16px}
+.progress{height:5px;background:#1a2b44;border-radius:9px;overflow:hidden;margin-top:9px;display:none}
+.progress>i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px}
+.kpi small{display:block;color:var(--muted);font-size:10px}
+.kpi b{display:block;font-size:15px;margin-top:4px;overflow-wrap:anywhere}
+.hero{border-color:#315c9b;background:linear-gradient(145deg,#172c4d,#111d31)}
+.verdict{font-size:19px;font-weight:900;margin:4px 0 7px}
+.green{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0;padding-bottom:0}
+.itemtop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.coin{font-size:16px;font-weight:850}
+.score{font-size:13px;font-weight:900;color:#9bc4ff}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+.metric{background:var(--panel2);border-radius:9px;padding:8px;min-width:0}
+.metric small{display:block;color:var(--muted);font-size:9px}
+.metric b{display:block;font-size:12px;margin-top:3px;overflow-wrap:anywhere}
+.range{font-size:16px;font-weight:850;margin-top:9px}
+.note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:10px}
+.error{color:#ff9da5}
+.good{color:var(--green)}
+.warn{color:var(--amber)}
+.footer{text-align:center;color:#6f829d;font-size:10px;padding:12px}
+@media(max-width:360px){.wrap{padding-left:9px;padding-right:9px}.card{padding:11px}.brand{font-size:24px}.metrics{gap:5px}.metric{padding:7px}}
 </style>
 </head>
-<body><div class="wrap">
-<div class="head"><h1>🎯 Grid Hunter AI</h1><div class="sub">Hanter 3 • Multi-Exchange • мировые новости • ручной эталон</div></div>
+<body>
+<div class="wrap">
+<header>
+  <h1 class="brand">VSE-PUCH<span>.COM</span></h1>
+  <div class="tagline">Умный поиск возможностей для Spot Grid</div>
+  <div class="pill"><i class="dot"></i> Источник рынка: Bybit Spot • без API-ключей</div>
+</header>
 
-<div class="card hero">
-<div class="section-title">🤖 Работающий сейчас бот — ручной ввод</div>
-<div class="note">Введи параметры своего реально работающего Spot Grid один раз. Они <b>автоматически сохраняются в этом браузере</b> и восстановятся при следующем открытии Hanter. API-ключи не нужны.</div>
-<div class="grid" style="margin-top:9px">
-<div class="field"><label>Пара</label><input id="botPair" value="VTHO/USDT" placeholder="например VTHO/USDT"></div>
-<div class="field"><label>Статус</label><input id="botStatus" value="Работает • ручной ввод" readonly></div>
-<div class="field"><label>Капитал бота, USDT</label><input id="botDeposit" type="number" value="21" min="1" step="0.1"></div>
-<div class="field"><label>Сеток</label><input id="botGrids" type="number" value="12" min="4" max="80"></div>
-<div class="field"><label>Нижняя граница</label><input id="botMin" type="number" value="0.0007" step="any" placeholder="например 0.0007"></div>
-<div class="field"><label>Верхняя граница</label><input id="botMax" type="number" value="0.0009" step="any" placeholder="например 0.0009"></div>
-<div class="field"><label>Активация trailing</label><input id="botTrail" type="number" value="0.00092" step="any" placeholder="если используется"></div>
-<div class="field"><label>Stop Loss</label><input id="botStop" type="number" value="0.00055" step="any" placeholder="если используется"></div>
-</div>
-<div id="botReadout" class="note" style="margin-top:9px">💾 Параметры сохраняются автоматически после изменения.</div>
-<button id="resetBot" type="button" style="background:#334155">↩️ Сбросить сохранённые параметры</button>
-</div>
+<section class="card">
+  <h2>Параметры поиска</h2>
+  <div class="fields">
+    <div><label for="capital">Капитал, USDT</label><input id="capital" type="number" min="5" step="0.1" inputmode="decimal" placeholder="Например 37" value=""></div>
+    <div><label for="fee">Комиссия за сторону, %</label><input id="fee" type="number" min="0" max="1" step="0.01" inputmode="decimal" value="0.10"></div>
+    <div><label for="minPrice">Минимальная цена, USDT</label><input id="minPrice" type="number" min="0.0000000001" step="any" inputmode="decimal" value="0.000001"></div>
+    <div><label for="maxPrice">Максимальная цена, USDT</label><input id="maxPrice" type="number" min="0.0000000001" step="any" inputmode="decimal" value="1"></div>
+  </div>
+  <button id="scan">🔎 Найти лучшие Grid-кандидаты</button>
+  <div class="progress" id="progress"><i id="progressBar"></i></div>
+  <div class="status" id="status">Измени капитал и ценовой диапазон — настройки сохранятся автоматически. Затем запусти сканирование.</div>
+</section>
 
-<div class="card">
-<div class="section-title">⚙️ Параметры анализа</div>
-<div class="grid">
-<div class="field"><label>Депозит для расчёта, USDT</label><input id="deposit" type="number" value="21" min="1" step="0.1"></div>
-<div class="field"><label>Сеток</label><input id="grids" type="number" value="12" min="4" max="80"></div>
-<div class="field"><label>Мин. цена</label><input id="min" type="number" value="0.000001" step="any"></div>
-<div class="field"><label>Макс. цена</label><input id="max" type="number" value="0.001" step="any"></div>
-</div>
-<button id="scan">🔎 Запустить Hanter 3: все биржи + новости</button>
-<div id="status" class="status">Сначала проверю текущий бот, затем Bybit-кандидатов, межбиржевой консенсус и внешний фон.</div>
-</div>
+<section class="card">
+  <h2>Результат сканирования</h2>
+  <div id="summary" class="sub">Пока нет свежих данных. Нажми «Найти лучшие Grid-кандидаты».</div>
+  <div id="best"></div>
+</section>
 
-<div id="best" class="card hero"><div class="muted">Запусти анализ — сначала оценивается вручную заданный текущий бот, затем ищется реальная замена.</div></div>
+<section class="card">
+  <h2>Все подходящие кандидаты</h2>
+  <div id="results" class="sub">Результаты появятся после проверки рынка.</div>
+</section>
 
-<div class="card">
-<div class="section-title">🧠 Что учитывает AI</div>
-<div class="kpi">
-<div><span>Биржи</span><b>Bybit • Binance • OKX • KuCoin • Bitget</b></div>
-<div><span>Grid</span><b>Диапазон • шаг • капитал</b></div>
-<div><span>Риск</span><b>Выход • волатильность</b></div>
-<div><span>Новости</span><b>Crypto • Fed/ECB • нефть • геополитика • регуляция</b></div>
-</div>
-<div class="note" style="margin-top:9px">Hanter 3 не считает отсутствие данных безопасным сигналом: если биржа или новостной источник недоступны, это показывается отдельно и не даёт кандидату бонус за «неизвестность».</div>
-</div>
-
-
-<div class="card">
-<div class="section-title">🌍 Новости и макрофон</div>
-<div id="newsSummary" class="note">После сканирования здесь будут свежие крипто-, макро-, геополитические и регуляторные новости. Данные бирж проверяются отдельно.</div>
-<div id="newsList" class="news-list"></div>
-</div>
-<div class="card"><div class="section-title">🏆 Кандидаты</div>
-<table><thead><tr><th style="width:7%">#</th><th style="width:22%">Монета</th><th style="width:23%">Цена</th><th style="width:15%">24ч</th><th style="width:15%">Grid</th><th style="width:18%">AI</th></tr></thead>
-<tbody id="rows"></tbody></table></div>
-
-<div class="card note">
-<b>Принцип GH-2:</b> это исследовательский помощник, а не гарантия прибыли. При противоречивых данных рейтинг снижается. Сильный памп сам по себе не считается хорошим сигналом для Grid.
-</div>
+<section class="card">
+  <h2>Как программа оценивает Grid</h2>
+  <div class="sub">
+    • Текущая цена, оборот за 24 часа и изменение цены берутся только из Bybit Spot.<br>
+    • Для анализа диапазона используются 72 часовые свечи Bybit Spot.<br>
+    • Проверяются несколько вариантов количества сеток и ширины диапазона.<br>
+    • Историческая модель учитывает комиссию на покупку и продажу.<br>
+    • Если исторический результат после комиссий отрицательный или ликвидность недостаточна, кандидат не получает рекомендацию.
+  </div>
+  <div class="note">Историческая симуляция по часовым закрытиям — не прогноз и не точная копия исполнения ордеров Bybit. Она не учитывает проскальзывание, минимальный размер ордера и точную последовательность движения цены внутри свечи. Реальные ордера программа не выставляет.</div>
+</section>
+<div class="footer">VSE-PUCH.COM • Bybit Spot only • настройки хранятся в этом браузере</div>
 </div>
 
 <script>
-const $=id=>document.getElementById(id);
-const num=(x,d=9)=>Number(x).toLocaleString('en-US',{maximumFractionDigits:d});
-const pct=x=>(x*100).toFixed(2)+'%';
-const FEE=.001;
-const LS_BOT='hanter3_current_bot_v1', LS_ANALYSIS='hanter3_analysis_v1';
-const EX={
- Bybit:{tick:'https://api.bybit.com/v5/market/tickers?category=spot',kline:s=>`https://api.bybit.com/v5/market/kline?category=spot&symbol=${s}&interval=60&limit=72`},
- Binance:{tick:'https://api.binance.com/api/v3/ticker/24hr',kline:s=>`https://api.binance.com/api/v3/klines?symbol=${s}&interval=1h&limit=72`},
- OKX:{tick:'https://www.okx.com/api/v5/market/tickers?instType=SPOT',kline:s=>`https://www.okx.com/api/v5/market/candles?instId=${s.replace('USDT','-USDT')}&bar=1H&limit=72`},
- KuCoin:{tick:'https://api.kucoin.com/api/ua/v2/market/ticker?tradeType=SPOT'},
- Bitget:{tick:'https://api.bitget.com/api/v2/spot/market/tickers?category=SPOT'}
-};
-const NEWS_PROXY=u=>'https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u);
-const NEWS_FEEDS=[
- {name:'CoinDesk',url:'https://www.coindesk.com/arc/outboundfeeds/rss/'},
- {name:'Cointelegraph',url:'https://cointelegraph.com/rss'},
- {name:'ChainGPT Crypto',url:'https://app.chaingpt.org/rssfeeds.xml'},
- {name:'Google News • Crypto',url:'https://news.google.com/rss/search?q=crypto%20market%20bitcoin%20altcoins&hl=en-US&gl=US&ceid=US:en'},
- {name:'Google News • Macro/Fed/ECB',url:'https://news.google.com/rss/search?q=Fed%20OR%20ECB%20OR%20inflation%20OR%20interest%20rates%20markets&hl=en-US&gl=US&ceid=US:en'},
- {name:'Google News • Geopolitics/Energy',url:'https://news.google.com/rss/search?q=geopolitics%20OR%20oil%20OR%20sanctions%20OR%20Middle%20East%20markets&hl=en-US&gl=US&ceid=US:en'},
- {name:'Google News • Regulation',url:'https://news.google.com/rss/search?q=crypto%20regulation%20OR%20SEC%20OR%20crypto%20legislation&hl=en-US&gl=US&ceid=US:en'}
-];
-const EVENT_RULES=[
- {type:'geopolitics',keys:['war','iran','israel','ukraine','russia','houthi','red sea','sanction','missile','attack','conflict','hormuz'],sev:5},
- {type:'rates/inflation',keys:['fed','fomc','interest rate','rate hike','rate cut','inflation','cpi','pce','powell','central bank','ecb','boj','boe'],sev:5},
- {type:'energy',keys:['oil','brent','wti','energy','gas price'],sev:4},
- {type:'regulation',keys:['sec','regulation','regulator','ban','lawsuit','approval','etf','legislation','clarity act'],sev:4},
- {type:'security',keys:['hack','exploit','bridge attack','stolen','breach','vulnerability','drain'],sev:5},
- {type:'market',keys:['liquidation','selloff','risk-off','risk on','volatility','outflow','inflow','crash','recession'],sev:4},
- {type:'project',keys:['upgrade','mainnet','hard fork','unlock','token unlock','listing','delisting','partnership','launch'],sev:3}
-];
-function badge(label){const c=label==='A'?'good':label==='B'?'warn':'bad';return `<span class="pill ${c}">${label}</span>`}
-async function fetchJSON(url,ms=9000){const c=new AbortController();const id=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{cache:'no-store',signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(id)}}
-function saveLS(key,obj){try{localStorage.setItem(key,JSON.stringify(obj))}catch(e){}}
-function readLS(key){try{return JSON.parse(localStorage.getItem(key)||'null')}catch(e){return null}}
-function saveBot(){saveLS(LS_BOT,{pair:$('botPair').value,deposit:$('botDeposit').value,grids:$('botGrids').value,lo:$('botMin').value,hi:$('botMax').value,trail:$('botTrail').value,stop:$('botStop').value});syncBotFields();$('botReadout').textContent='💾 Сохранено автоматически • '+new Date().toLocaleTimeString()}
-function loadSaved(){const b=readLS(LS_BOT),a=readLS(LS_ANALYSIS);if(b){$('botPair').value=b.pair??$('botPair').value;$('botDeposit').value=b.deposit??$('botDeposit').value;$('botGrids').value=b.grids??$('botGrids').value;$('botMin').value=b.lo??$('botMin').value;$('botMax').value=b.hi??$('botMax').value;$('botTrail').value=b.trail??$('botTrail').value;$('botStop').value=b.stop??$('botStop').value;$('botReadout').textContent='💾 Восстановлены последние сохранённые параметры'}if(a){for(const k of ['deposit','grids','min','max'])if(a[k]!=null)$(''+k).value=a[k]}syncBotFields()}
-function syncBotFields(){$('deposit').value=$('botDeposit').value||21;$('grids').value=$('botGrids').value||12}
-['botPair','botDeposit','botGrids','botMin','botMax','botTrail','botStop'].forEach(id=>$(id).addEventListener('input',saveBot));
-['deposit','grids','min','max'].forEach(id=>$(id).addEventListener('input',()=>saveLS(LS_ANALYSIS,{deposit:$('deposit').value,grids:$('grids').value,min:$('min').value,max:$('max').value})));
-$('resetBot').onclick=()=>{localStorage.removeItem(LS_BOT);location.reload()};
-function manualBot(){const pair=$('botPair').value.trim().toUpperCase().replace(/\s/g,'').replace('/','');const dep=+$('botDeposit').value,grids=+$('botGrids').value,lo=+$('botMin').value,hi=+$('botMax').value,trail=+$('botTrail').value||0,stop=+$('botStop').value||0;if(!pair.endsWith('USDT'))throw Error('Укажи пару в формате MONETA/USDT');if(!(dep>0)||!(grids>=4)||!(lo>0)||!(hi>lo))throw Error('Проверь депозит, сетки и границы диапазона');return{pair,dep,grids,lo,hi,trail,stop,step:(hi-lo)/grids}}
-function normBase(s){return String(s||'').toUpperCase().replace(/[-_]/g,'').replace(/USDT$/,'').replace(/^1000/,'')}
-async function loadExchange(name){try{const j=await fetchJSON(EX[name].tick,12000);let arr=[];if(name==='Bybit')arr=(j.result?.list||[]).map(x=>({symbol:x.symbol,base:normBase(x.symbol),p:+x.lastPrice,ch:+x.price24hPcnt||0,vol:+x.turnover24h||0}));
-if(name==='Binance')arr=(Array.isArray(j)?j:[]).filter(x=>String(x.symbol).endsWith('USDT')).map(x=>({symbol:x.symbol,base:normBase(x.symbol),p:+x.lastPrice,ch:(+x.priceChangePercent||0)/100,vol:+x.quoteVolume||0}));
-if(name==='OKX')arr=(j.data||[]).filter(x=>x.instId?.endsWith('-USDT')).map(x=>({symbol:x.instId,base:normBase(x.instId),p:+x.last,ch:+x.sodUtc8||0,vol:+x.volCcy24h||0}));
-if(name==='KuCoin'){const list=j.data?.list||j.data?.ticker||[];arr=list.filter(x=>x.symbol?.endsWith('-USDT')).map(x=>({symbol:x.symbol,base:normBase(x.symbol),p:+(x.lastPrice??x.last),ch:+(x.priceChangePercent??x.changeRate)||0,vol:+(x.quoteVolume??x.volValue)||0}));}
-if(name==='Bitget'){const list=j.data||[];arr=list.filter(x=>(x.symbol||'').endsWith('USDT')).map(x=>({symbol:x.symbol,base:normBase(x.symbol),p:+(x.lastPr??x.last),ch:+(x.change24h??x.changeUtc24h??0)||0,vol:+(x.quoteVol??x.quoteVolume??0)||0}));}
-return{ok:true,name,arr}}catch(e){return{ok:false,name,arr:[],err:e.message}}}
-function mapEx(all){const m=new Map();for(const ex of all)for(const x of ex.arr){if(!x.p)continue;if(!m.has(x.base))m.set(x.base,[]);m.get(x.base).push({...x,ex:ex.name})}return m}
-function crossStats(base,map){const rows=(map.get(base)||[]).filter(x=>x.p>0);if(!rows.length)return{venues:0,median:0,spread:0,vol:0,rows:[]};const ps=rows.map(x=>x.p).sort((a,b)=>a-b),median=ps[Math.floor(ps.length/2)],min=ps[0],max=ps.at(-1);return{venues:rows.length,median,spread:(max-min)/median,vol:rows.reduce((s,x)=>s+x.vol,0),rows}}
-async function candlesBybit(sym){try{const j=await fetchJSON(EX.Bybit.kline(sym));return(j.result?.list||[]).map(x=>({o:+x[1],h:+x[2],l:+x[3],c:+x[4]})).reverse()}catch(e){return[]}}
-function gridFor(p,ks=[]){const grids=Math.min(80,Math.max(4,+$('grids').value||12)),deposit=Math.max(1,+$('deposit').value||21),widths=[.07,.09,.11,.13,.16,.20,.24,.28],perGrid=deposit/grids;let best=null;for(const w of widths){const lo=p*(1-w),hi=p*(1+w),step=(hi-lo)/grids;let score=100-Math.abs(w-.13)*180;if(perGrid<.6)score-=18;else if(perGrid<1)score-=8;if(step/p<.008)score-=8;if(ks.length>10){const recent=ks.slice(-24),rh=Math.max(...recent.map(x=>x.h)),rl=Math.min(...recent.map(x=>x.l)),need=(rh-rl)/p;if(2*w<need*.9)score-=20;else if(2*w<need)score-=8;if(2*w>need*2.2)score-=8}const c={lo,hi,step,w,score,perGrid};if(!best||c.score>best.score)best=c}return best}
-function gridBacktest(ks,g,deposit,grids){if(!ks.length||!g)return{roi:0,trades:0,fees:0};const levels=Array.from({length:grids+1},(_,i)=>g.lo+(g.hi-g.lo)*i/grids);let cash=deposit/2,coin=(deposit/2)/Math.max(ks[0].c,g.lo),idx=0,trades=0,fees=0;while(idx<grids&&levels[idx+1]<=ks[0].c)idx++;idx=Math.max(0,Math.min(grids-1,idx));const tradeQuote=deposit/grids;let prev=ks[0].c;for(const r of ks){if(r.c>=prev){while(idx<grids&&r.h>=levels[idx+1]){const price=levels[idx+1],qty=Math.min(coin,tradeQuote/price);if(qty>0){const gross=qty*price,fee=gross*FEE;cash+=gross-fee;coin-=qty;fees+=fee;trades++}idx++}}else{while(idx>0&&r.l<=levels[idx]){const price=levels[idx],spend=Math.min(cash,tradeQuote);if(spend>0){const fee=spend*FEE;cash-=spend;coin+=(spend-fee)/price;fees+=fee}idx--}}prev=r.c}const final=ks.at(-1).c,equity=cash+coin*final;return{roi:(equity/deposit-1)*100,trades,fees}}
-function analyse(t,ks,cross){const p=t.p,ch=t.ch,vol=t.vol;if(!p||p<+$('min').value||p>+$('max').value)return null;let hourly=0,rangeVol=0,trend=0,rangePos=.5,dd24=.5;if(ks.length>5){const rets=[];for(let i=1;i<ks.length;i++)rets.push(Math.abs(ks[i].c/ks[i-1].c-1));hourly=rets.reduce((a,b)=>a+b,0)/rets.length;const hi=Math.max(...ks.map(x=>x.h)),lo=Math.min(...ks.map(x=>x.l)),avg=ks.reduce((a,x)=>a+x.c,0)/ks.length;rangeVol=(hi-lo)/avg;trend=ks.at(-1).c/ks[0].c-1;rangePos=hi>lo?(p-lo)/(hi-lo):.5;const r24=ks.slice(-24),h24=Math.max(...r24.map(x=>x.h)),l24=Math.min(...r24.map(x=>x.l));if(h24>l24)dd24=(p-l24)/(h24-l24)}const g=gridFor(p,ks),bt=gridBacktest(ks,g,Math.max(1,+$('deposit').value||21),Math.min(80,Math.max(4,+$('grids').value||12)));const liqScore=Math.min(18,Math.max(0,(Math.log10(Math.max(vol,1))-4.5)*7));const ideal=.014,volFit=Math.max(0,17-Math.abs(hourly*100-ideal*100)*6),backtestScore=Math.max(0,Math.min(22,bt.roi*4+11));let score=20+liqScore+volFit+Math.min(8,bt.trades/3)+backtestScore;const oneSided=Math.abs(trend);if(rangePos<.15)score-=22;else if(rangePos<.25)score-=12;else if(rangePos>.85)score-=18;else if(rangePos>.75)score-=10;if(dd24<.12)score-=10;if(oneSided>.22)score-=20;else if(oneSided>.15)score-=12;else if(oneSided>.10)score-=6;if(Math.abs(ch)>.20)score-=12;else if(Math.abs(ch)>.12)score-=7;if(vol<50000)score-=25;else if(vol<100000)score-=10;if(bt.roi<0)score-=12;if(g.perGrid<.6)score-=12;else if(g.perGrid<1)score-=6;
-// Cross-exchange consensus is a hard part of the model, not a decorative metric.
-if(cross.venues>=4)score+=8;else if(cross.venues>=3)score+=5;else if(cross.venues===2)score-=2;else score-=8;
-if(cross.spread>.03)score-=18;else if(cross.spread>.015)score-=10;else if(cross.spread>.008)score-=4;
-if(cross.median&&Math.abs(p/cross.median-1)>.02)score-=12;else if(cross.median&&Math.abs(p/cross.median-1)>.01)score-=6;
-if(cross.vol<100000)score-=5;
-score=Math.max(0,Math.min(100,score));const unsafe=(vol<50000||rangePos<.12||dd24<.10||oneSided>.25||Math.abs(ch)>.25||bt.roi<-1||cross.venues<2||cross.spread>.035||Math.abs(p/(cross.median||p)-1)>.025);const label=score>=82?'A':score>=70?'B':score>=55?'C':'D';const decision=unsafe?'НЕ ВХОДИТЬ':score>=82?'ПОДГОТОВИТЬ / НАБЛЮДАТЬ':score>=70?'ОСТОРОЖНО':score>=55?'НЕ СПЕШИТЬ':'НЕ ВХОДИТЬ';return{p,ch,vol,hourly,rangeVol,trend,rangePos,dd24,g,bt,score,label,decision,unsafe,cross}}
-function reasons(a){const r=[];if(a.cross.venues<3)r.push('мало бирж подтверждают цену');if(a.cross.spread>.015)r.push('межбиржевой разброс повышен');if(a.vol<100000)r.push('низкая ликвидность на Bybit');if(a.hourly>=.008&&a.hourly<=.025)r.push('волатильность подходит для Grid');if(a.rangePos<.25)r.push('цена близко к нижней части 72ч диапазона');if(a.rangePos>.75)r.push('цена близко к верхней части 72ч диапазона');if(Math.abs(a.trend)>.15)r.push('сильный 72ч направленный тренд');if(Math.abs(a.ch)>.12)r.push('сильное движение за 24ч');if(a.bt.roi<=0)r.push('72ч модель Grid после комиссий слабая');if(a.g.perGrid<1)r.push('малый капитал на сетку');if(!r.length)r.push('рынок, межбиржевой консенсус и Grid согласованы');return r.join(' • ')}
-function crossText(c){return`${c.venues}/5 бирж • медиана ${num(c.median,9)} • разброс ${(c.spread*100).toFixed(2)}% • суммарный оборот ${num(c.vol,0)} USDT`}
-function currentBotCard(symbol,a,b){const inside=a.p>=b.lo&&a.p<=b.hi,pos=inside?((a.p-b.lo)/(b.hi-b.lo)*100):a.p<b.lo?0:100,distLo=(a.p-b.lo)/b.lo*100,distHi=(b.hi-a.p)/b.hi*100;let gridScore=Math.max(0,Math.min(100,a.score+(inside?6:-8)));return`<div class="card" style="margin:12px 0 0;background:#0c1425"><div class="section-title">📌 Эталон: твой работающий бот ${symbol}</div><div class="metric"><span>Текущая цена Bybit</span><b>${num(a.p,9)}</b></div><div class="metric"><span>Диапазон бота</span><b>${num(b.lo,9)} — ${num(b.hi,9)}</b></div><div class="metric"><span>Положение в диапазоне</span><b>${inside?pos.toFixed(1)+'%':'ВНЕ диапазона'}</b></div><div class="metric"><span>Сеток / шаг</span><b>${b.grids} • ≈ ${num(b.step,9)}</b></div><div class="metric"><span>Капитал / сетку</span><b>${(b.dep/b.grids).toFixed(2)} USDT</b></div><div class="metric"><span>Trailing / Stop Loss</span><b>${b.trail?num(b.trail,9):'—'} / ${b.stop?num(b.stop,9):'—'}</b></div><div class="metric"><span>Межбиржевой консенсус</span><b>${crossText(a.cross)}</b></div><div class="metric"><span>Оценка текущей настройки</span><b>${gridScore.toFixed(0)}/100</b></div><div class="small" style="margin-top:8px">Параметры эталона восстановлены из памяти браузера. Рыночные данные запрашиваются заново при каждом анализе.</div></div>`}
-function card(name,a){return`<div class="eyebrow">AI-кандидат №1</div><h2>${name}</h2><div><span class="bigscore">${a.score.toFixed(0)}</span> <span class="muted">/100</span> ${badge(a.label)}</div><div class="decision">${a.decision}</div><div class="reason">${reasons(a)}</div><div class="metric"><span>Цена Bybit</span><b>${num(a.p,9)}</b></div><div class="metric"><span>Изменение 24ч</span><b>${pct(a.ch)}</b></div><div class="metric"><span>Оборот 24ч Bybit</span><b>${num(a.vol,0)} USDT</b></div><div class="metric"><span>Межбиржевой консенсус</span><b>${crossText(a.cross)}</b></div><div class="metric"><span>Часовая активность</span><b>${(a.hourly*100).toFixed(3)}%</b></div><div class="metric"><span>Позиция в 72ч диапазоне</span><b>${(a.rangePos*100).toFixed(1)}%</b></div><div class="metric"><span>72ч Grid-модель</span><b>${a.bt.roi.toFixed(2)}% • ${a.bt.trades} сделок</b></div><div style="margin-top:9px"><div class="muted" style="font-size:11px">Рекомендуемый диапазон для ${$('deposit').value} USDT</div><div class="range">${num(a.g.lo,9)} — ${num(a.g.hi,9)}</div><div class="small">${Math.min(80,Math.max(4,+$('grids').value||12))} сеток • шаг ≈ ${num(a.g.step,9)} • ≈ ${a.g.perGrid.toFixed(2)} USDT/сетку</div></div><div class="reason"><b>Почему:</b> ${reasons(a)}</div>`}
-function classifyNews(title){const s=title.toLowerCase();const hits=EVENT_RULES.filter(r=>r.keys.some(k=>s.includes(k)));if(!hits.length)return{type:'other',severity:1,direction:0};hits.sort((a,b)=>b.sev-a.sev);let direction=0;if(['approval','approved','adoption','partnership','upgrade','launch','inflow','rate cut'].some(k=>s.includes(k)))direction=1;if(['war','hack','exploit','sanction','ban','lawsuit','rate hike','inflation','liquidation','selloff','outflow','crash','recession'].some(k=>s.includes(k)))direction=-1;return{type:hits[0].type,severity:hits[0].sev,direction}}
-async function loadNews(){ $('newsSummary').textContent='Загружаю свежие крипто-, макро-, геополитические и регуляторные новости…';const all=[];const results=await Promise.allSettled(NEWS_FEEDS.map(async f=>{const j=await fetchJSON(NEWS_PROXY(f.url),9000);return{f,j}}));for(const r of results)if(r.status==='fulfilled')for(const x of (r.value.j.items||[]).slice(0,12))all.push({source:r.value.f.name,title:x.title||'',link:x.link||'',date:x.pubDate||''});const map=new Map();for(const x of all){const ev=classifyNews(x.title),key=x.title.toLowerCase().replace(/[^a-zа-я0-9 ]/gi,'').slice(0,140);if(!key)continue;if(!map.has(key))map.set(key,{...x,event:ev,confirmed:1});else map.get(key).confirmed++}const items=[...map.values()].sort((a,b)=>b.event.severity*2+b.confirmed-(a.event.severity*2+a.confirmed)).slice(0,16);if(!items.length){$('newsSummary').innerHTML='⚠️ Новостные источники недоступны. <b>Новостной слой не даёт кандидату бонусов.</b>';$('newsList').innerHTML='';return{items:[],risk:0,confirmed:false}}const severe=items.filter(x=>x.event.severity>=4),neg=items.filter(x=>x.event.direction<0),risk=Math.min(20,neg.reduce((s,x)=>s+x.event.severity*(x.confirmed>=2?1:.55),0));$('newsList').innerHTML=items.map(x=>{const e=x.event,tone=e.direction<0?'bad':e.direction>0?'good':'warn',label=e.direction<0?'Негативный риск':e.direction>0?'Потенциальный плюс':'Нейтрально';return`<div class="news-item"><a href="${x.link}" target="_blank" rel="noopener">${x.title}</a><div class="news-meta">${x.source} • ${e.type} • <span class="news-risk ${tone}">${label}</span>${x.confirmed>=2?' • подтверждено несколькими источниками':''}</div></div>`}).join('');$('newsSummary').innerHTML=`Источников/лент: <b>${NEWS_FEEDS.length}</b> • событий: <b>${items.length}</b> • существенных: <b>${severe.length}</b> • негативный риск: <b>${risk.toFixed(0)}/20</b>.<br><span class="small">Мировой фон используется как риск-фактор; один заголовок не должен сам по себе менять решение.</span>`;return{items,risk,confirmed:true}}
-async function derivativeFor(base){const s=base+'USDT';const out=[];try{const j=await fetchJSON(`https://fapi.binance.com/fapi/v1/fundingRate?symbol=${s}&limit=1`,6000);if(j?.[0])out.push({ex:'Binance Futures',fund:+j[0].fundingRate})}catch(e){}try{const j=await fetchJSON(`https://api.bybit.com/v5/market/funding/history?category=linear&symbol=${s}&limit=1`,6000);if(j.result?.list?.[0])out.push({ex:'Bybit Linear',fund:+j.result.list[0].fundingRate})}catch(e){}return out}
-async function scan(){ $('scan').disabled=true;try{const b=manualBot();saveBot();$('status').textContent='1/5 Проверяю Bybit + Binance + OKX + KuCoin + Bitget…';const ex=await Promise.all(Object.keys(EX).map(loadExchange)),by=ex.find(x=>x.name==='Bybit'),map=mapEx(ex);const ok=ex.filter(x=>x.ok).map(x=>x.name);$('status').textContent=`2/5 Биржи: ${ok.length}/5 (${ok.join(', ')||'нет'}) • строю межбиржевой консенсус…`;if(!by?.ok)throw Error('Bybit недоступен');const arr=by.arr.filter(t=>t.symbol.endsWith('USDT')&&t.p>=+$('min').value&&t.p<=+$('max').value&&t.vol>=50000).sort((a,b)=>b.vol-a.vol).slice(0,100);const out=[];for(const t of arr){const ks=await candlesBybit(t.symbol),cross=crossStats(t.base,map),a=analyse(t,ks,cross);if(a)out.push({symbol:t.symbol,base:t.base,a})}out.sort((x,y)=>y.a.score-x.a.score);$('status').textContent='3/5 Проверяю внешний фон и новостные риски…';const news=await loadNews();if(news.confirmed&&news.risk>0){const penalty=Math.min(14,Math.round(news.risk*(news.risk>=10?.7:.45)));out.forEach(x=>x.a.score=Math.max(0,x.a.score-penalty));out.sort((x,y)=>y.a.score-x.a.score)}$('status').textContent='4/5 Проверяю деривативный фон для лидеров…';const deriv=await Promise.all(out.slice(0,12).map(x=>derivativeFor(x.base)));out.slice(0,12).forEach((x,i)=>{x.a.deriv=deriv[i];const funds=deriv[i].map(d=>d.fund);if(funds.some(f=>Math.abs(f)>.0008))x.a.score=Math.max(0,x.a.score-5)});out.sort((x,y)=>y.a.score-x.a.score);const top=out.slice(0,12),safe=out.filter(x=>!x.a.unsafe&&x.a.score>=70),best=safe[0]||out[0],currentRaw=b.pair,current=out.find(x=>x.symbol===currentRaw);if(best){let html=card(best.symbol.replace('USDT',''),best.a);if(current){html=currentBotCard(current.symbol.replace('USDT',''),current.a,b)+html;const diff=best.a.score-current.a.score;const decision=best.a.unsafe?'🔴 Кандидат заблокирован по риску — смена запрещена':diff>=10?'🟢 Кандидат заметно отличается от текущего бота — изучить вручную':diff>=5?'🟡 Есть отличие — наблюдать':'🔵 Текущий бот пока близок по оценке';html+=`<div class="card" style="margin:12px 0 0;padding:10px;background:#0c1425"><b>Сравнение</b><br>Текущий ${current.symbol.replace('USDT','')}: <b>${current.a.score.toFixed(0)}/100</b> • Кандидат: <b>${best.a.score.toFixed(0)}/100</b> • разница <b>${diff>=0?'+':''}${diff.toFixed(0)}</b><br><span class="small">${decision}. Окончательное решение остаётся за тобой.</span></div>`}else html=`<div class="card" style="margin:12px 0 0;background:#0c1425"><b>⚠️ Эталон ${b.pair}</b><br><span class="small">Текущая пара не попала в заданный диапазон сканирования. Она всё равно сохранена как ручной эталон.</span></div>`+html;$('best').innerHTML=html}else $('best').innerHTML='<div class="muted">Подходящих кандидатов не найдено. Это лучше, чем выдавать слабый сигнал.</div>';$('rows').innerHTML=top.map((x,i)=>{const a=x.a;return`<tr class="${i===0?'rowtop':''}"><td class="rank">${i+1}</td><td><b>${x.symbol.replace('USDT','')}</b></td><td>${num(a.p,7)}</td><td>${pct(a.ch)}</td><td>${num(a.g.lo,6)}–${num(a.g.hi,6)}</td><td><b>${a.score.toFixed(0)}</b> ${badge(a.label)}</td></tr>`}).join('');$('status').textContent=`5/5 Готово • Bybit-кандидатов: ${arr.length} • биржи: ${ok.length}/5 • новости: ${news.confirmed?'OK':'недоступны'} • эталон: ${b.pair}`;}catch(e){$('status').textContent='Ошибка: '+e.message}finally{$('scan').disabled=false}}
-loadSaved();$('scan').onclick=scan;
-</script></body></html>
+'use strict';
+const $ = id => document.getElementById(id);
+const STORE = 'vse-puch-settings-v1';
+const API = 'https://api.bybit.com/v5/market';
+const DEFAULTS = {capital:'',fee:'0.10',minPrice:'0.000001',maxPrice:'1'};
+let scanStarted = 0;
+
+function loadSettings(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
+    for(const key of Object.keys(DEFAULTS)) $(key).value = saved[key] ?? DEFAULTS[key];
+  }catch(_){
+    for(const key of Object.keys(DEFAULTS)) $(key).value = DEFAULTS[key];
+  }
+}
+function saveSettings(){
+  const data = {};
+  for(const key of Object.keys(DEFAULTS)) data[key] = $(key).value;
+  try{ localStorage.setItem(STORE, JSON.stringify(data)); }catch(_){}
+}
+Object.keys(DEFAULTS).forEach(id => $(id).addEventListener('input', saveSettings));
+function fmt(value, digits=8){
+  if(!Number.isFinite(value)) return '—';
+  return value.toLocaleString('en-US',{maximumFractionDigits:digits});
+}
+function signedPct(value){ return (value >= 0 ? '+' : '') + (value*100).toFixed(2) + '%'; }
+function setStatus(message, progress=null){
+  $('status').textContent = message;
+  if(progress === null){ $('progress').style.display='none'; }
+  else{
+    $('progress').style.display='block';
+    $('progressBar').style.width = Math.max(0,Math.min(100,progress))+'%';
+  }
+}
+async function fetchJSON(url, timeout=10000){
+  const controller = new AbortController();
+  const timer = setTimeout(()=>controller.abort(),timeout);
+  try{
+    const response = await fetch(url,{cache:'no-store',signal:controller.signal});
+    if(!response.ok) throw new Error('HTTP '+response.status);
+    const json = await response.json();
+    if(json.retCode !== undefined && json.retCode !== 0) throw new Error(json.retMsg || 'Bybit API error');
+    return json;
+  }finally{ clearTimeout(timer); }
+}
+function validate(){
+  const capital = Number($('capital').value);
+  const fee = Number($('fee').value)/100;
+  const min = Number($('minPrice').value);
+  const max = Number($('maxPrice').value);
+  if(!(capital >= 5)) throw new Error('Укажи капитал не меньше 5 USDT.');
+  if(!(fee >= 0 && fee <= .01)) throw new Error('Проверь комиссию: допустимо от 0 до 1% за сторону.');
+  if(!(min > 0 && max > min)) throw new Error('Максимальная цена должна быть выше минимальной.');
+  return {capital,fee,min,max};
+}
+async function getTickers(){
+  const json = await fetchJSON(API+'/tickers?category=spot');
+  return (json.result?.list || []).map(x=>({
+    symbol:x.symbol,
+    price:Number(x.lastPrice),
+    change:Number(x.price24hPcnt),
+    turnover:Number(x.turnover24h),
+    high24:Number(x.highPrice24h),
+    low24:Number(x.lowPrice24h)
+  })).filter(x=>x.symbol.endsWith('USDT') && x.price>0);
+}
+async function getKlines(symbol){
+  const url = API+'/kline?category=spot&symbol='+encodeURIComponent(symbol)+'&interval=60&limit=72';
+  const json = await fetchJSON(url,9000);
+  return (json.result?.list || []).map(row=>({
+    time:Number(row[0]), open:Number(row[1]), high:Number(row[2]), low:Number(row[3]), close:Number(row[4])
+  })).reverse().filter(x=>x.close>0);
+}
+async function mapLimit(items, limit, worker, onProgress){
+  const output = new Array(items.length);
+  let next = 0, done = 0;
+  async function run(){
+    while(true){
+      const index = next++;
+      if(index >= items.length) return;
+      try{ output[index] = await worker(items[index],index); }
+      catch(error){ output[index] = {error:error.message}; }
+      done++;
+      if(onProgress) onProgress(done,items.length);
+    }
+  }
+  await Promise.all(Array.from({length:Math.min(limit,items.length)},run));
+  return output;
+}
+function makeRange(price, candles){
+  const lows = candles.map(x=>x.low).filter(x=>x>0);
+  const highs = candles.map(x=>x.high).filter(x=>x>0);
+  const rawLow = lows.length ? Math.min(...lows) : price*.88;
+  const rawHigh = highs.length ? Math.max(...highs) : price*1.12;
+  let low = Math.min(rawLow*.97,price*.94);
+  let high = Math.max(rawHigh*1.03,price*1.06);
+  if(!(high>low)){low=price*.9;high=price*1.1;}
+  return {low,high};
+}
+function simulate(candles, low, high, grids, capital, fee){
+  if(candles.length<12 || high<=low) return {netPct:-99,net:0,fees:0,trades:0};
+  const step=(high-low)/grids;
+  const initialPrice=candles[0].close;
+  let cash=capital*.5;
+  let coin=(capital*.5)/initialPrice;
+  let fees=0, trades=0;
+  let previous=candles[0].close;
+  const quotePerGrid=capital/grids;
+  for(let i=1;i<candles.length;i++){
+    const current=candles[i].close;
+    if(current>previous){
+      let level=Math.floor((previous-low)/step)+1;
+      const end=Math.floor((current-low)/step);
+      for(;level<=end && level<=grids;level++){
+        const price=low+level*step;
+        if(price<=low || price>=high) continue;
+        const qty=Math.min(coin,quotePerGrid/price);
+        if(qty>0){
+          const gross=qty*price, feePaid=gross*fee;
+          coin-=qty; cash+=gross-feePaid; fees+=feePaid; trades++;
+        }
+      }
+    }else if(current<previous){
+      let level=Math.ceil((previous-low)/step)-1;
+      const end=Math.ceil((current-low)/step);
+      for(;level>=end && level>=0;level--){
+        const price=low+level*step;
+        if(price<=low || price>=high) continue;
+        const spend=Math.min(cash,quotePerGrid);
+        if(spend>0){
+          const feePaid=spend*fee;
+          cash-=spend; coin+=(spend-feePaid)/price; fees+=feePaid; trades++;
+        }
+      }
+    }
+    previous=current;
+  }
+  const equity=cash+coin*candles[candles.length-1].close;
+  const net=equity-capital;
+  return {netPct:net/capital*100,net,fees,trades,equity};
+}
+function analyse(ticker,candles,settings){
+  if(candles.length<24) return null;
+  const range=makeRange(ticker.price,candles);
+  const options=[8,10,12,15,18,20,24];
+  let best=null;
+  for(const grids of options){
+    const step=(range.high-range.low)/grids;
+    const perGrid=settings.capital/grids;
+    if(perGrid<.75) continue;
+    const sim=simulate(candles,range.low,range.high,grids,settings.capital,settings.fee);
+    const candidate={...range,grids,step,perGrid,sim};
+    if(!best || sim.netPct>best.sim.netPct) best=candidate;
+  }
+  if(!best) return null;
+  const closes=candles.map(x=>x.close);
+  const returns=[];
+  for(let i=1;i<closes.length;i++) returns.push(Math.abs(closes[i]/closes[i-1]-1));
+  const hourly=returns.reduce((a,b)=>a+b,0)/returns.length;
+  const high=Math.max(...candles.map(x=>x.high));
+  const low=Math.min(...candles.map(x=>x.low));
+  const position=high>low?(ticker.price-low)/(high-low):.5;
+  const trend=closes[closes.length-1]/closes[0]-1;
+  const liquidity=ticker.turnover;
+  let score=50;
+  score+=Math.min(18,Math.max(0,(Math.log10(Math.max(liquidity,1))-4)*7));
+  score+=Math.max(-8,12-Math.abs(hourly-.012)*500);
+  score+=Math.max(-18,10-Math.abs(best.sim.netPct)*1.5);
+  if(best.sim.netPct>0) score+=Math.min(12,best.sim.netPct*2);
+  if(position<.12 || position>.88) score-=14;
+  else if(position<.22 || position>.78) score-=6;
+  if(Math.abs(trend)>.25) score-=18;
+  else if(Math.abs(trend)>.16) score-=10;
+  if(Math.abs(ticker.change)>.20) score-=12;
+  else if(Math.abs(ticker.change)>.12) score-=6;
+  if(liquidity<100000) score-=20;
+  else if(liquidity<250000) score-=8;
+  if(best.perGrid<1) score-=8;
+  score=Math.max(0,Math.min(100,score));
+  const reasons=[];
+  if(liquidity<250000) reasons.push('умеренный оборот');
+  if(Math.abs(trend)>.16) reasons.push('выраженный тренд за 72ч');
+  if(position<.22 || position>.78) reasons.push('цена у края диапазона');
+  if(best.sim.netPct<=0) reasons.push('историческая модель не перекрыла комиссии');
+  if(best.perGrid<1) reasons.push('небольшая сумма на сетку');
+  if(!reasons.length) reasons.push('ликвидность и историческая модель выглядят приемлемо');
+  const risk=liquidity<50000 || Math.abs(trend)>.28 || Math.abs(ticker.change)>.25 || best.sim.netPct<=0 || best.perGrid<.75;
+  return {...ticker,...best,score,hourly,position,trend,reasons,risk};
+}
+function renderCandidate(x,index){
+  const cls=x.risk?'amber':x.score>=75?'green':'';
+  return `<div class="item">
+    <div class="itemtop"><div><div class="coin">${index+1}. ${escapeHTML(x.symbol.replace('USDT',''))}/USDT</div><div class="sub">Bybit Spot • 24ч оборот ${fmt(x.turnover,0)} USDT</div></div><div class="score">${x.score.toFixed(0)}/100</div></div>
+    <div class="metrics">
+      <div class="metric"><small>Текущая цена</small><b>${fmt(x.price,10)}</b></div>
+      <div class="metric"><small>Изменение 24ч</small><b class="${x.change>=0?'green':'red'}">${signedPct(x.change)}</b></div>
+      <div class="metric"><small>Симуляция 72ч после комиссий</small><b class="${x.sim.netPct>0?'green':'red'}">${x.sim.netPct>=0?'+':''}${x.sim.netPct.toFixed(2)}%</b></div>
+      <div class="metric"><small>Сделок / уплачено комиссий</small><b>${x.sim.trades} / ${fmt(x.sim.fees,4)} USDT</b></div>
+    </div>
+    <div class="range">Grid: ${fmt(x.low,10)} — ${fmt(x.high,10)}</div>
+    <div class="sub">${x.grids} сеток • шаг ${fmt(x.step,10)} • около ${x.perGrid.toFixed(2)} USDT на сетку</div>
+    <div class="note ${cls}">${escapeHTML(x.reasons.join(' • '))}</div>
+  </div>`;
+}
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+async function scan(){
+  if($('scan').disabled) return;
+  let settings;
+  try{settings=validate();saveSettings();}
+  catch(error){setStatus(error.message);return;}
+  $('scan').disabled=true;
+  $('best').innerHTML='';
+  $('results').textContent='Запрашиваю Bybit Spot…';
+  $('summary').textContent='Сканирование запущено.';
+  scanStarted=Date.now();
+  try{
+    setStatus('Получаю текущие цены, оборот и изменение за 24 часа с Bybit Spot…',5);
+    const all=await getTickers();
+    const eligible=all.filter(x=>x.price>=settings.min && x.price<=settings.max && x.turnover>=50000)
+      .sort((a,b)=>b.turnover-a.turnover).slice(0,48);
+    if(!eligible.length) throw new Error('В заданном ценовом диапазоне не найдено пар с оборотом от 50 000 USDT за 24 часа.');
+    setStatus(`Bybit Spot: найдено ${eligible.length} ликвидных пар в заданном диапазоне. Проверяю 72-часовые свечи…`,15);
+    const analyzed=await mapLimit(eligible,4,async ticker=>{
+      const candles=await getKlines(ticker.symbol);
+      return analyse(ticker,candles,settings);
+    },(done,total)=>setStatus(`Анализ Bybit Spot: ${done}/${total} пар…`,15+done/total*80));
+    const results=analyzed.filter(x=>x && !x.error).sort((a,b)=>b.score-a.score);
+    if(!results.length) throw new Error('Не удалось получить достаточную историю свечей Bybit. Повтори попытку позже.');
+    const safe=results.filter(x=>!x.risk && x.score>=70 && x.sim.netPct>0);
+    const best=safe[0] || null;
+    const stamp=new Date().toLocaleString('ru-RU');
+    const duration=((Date.now()-scanStarted)/1000).toFixed(1);
+    $('summary').innerHTML=`Проверено <b>${results.length}</b> пар из ${eligible.length} наиболее ликвидных в заданном диапазоне.<br>Источник: <b>Bybit Spot</b> • обновлено: <b>${stamp}</b> • время: ${duration} сек.`;
+    if(best){
+      $('best').innerHTML=`<div class="card hero" style="margin:12px 0 0">
+        <div class="sub">Лучший кандидат, прошедший фильтры риска</div>
+        <div class="verdict green">${escapeHTML(best.symbol.replace('USDT',''))}/USDT</div>
+        <div class="kpis">
+          <div class="kpi"><small>Оценка</small><b>${best.score.toFixed(0)}/100</b></div>
+          <div class="kpi"><small>Модель 72ч после комиссий</small><b class="green">+${best.sim.netPct.toFixed(2)}%</b></div>
+          <div class="kpi"><small>Капитал</small><b>${settings.capital.toFixed(2)} USDT</b></div>
+          <div class="kpi"><small>Сетки</small><b>${best.grids}</b></div>
+        </div>
+        <div class="range">${fmt(best.low,10)} — ${fmt(best.high,10)}</div>
+        <div class="sub">Шаг ${fmt(best.step,10)} • примерно ${best.perGrid.toFixed(2)} USDT на сетку</div>
+        <div class="note">Это кандидат для дополнительной проверки, а не команда немедленно запускать бота.</div>
+      </div>`;
+    }else{
+      $('best').innerHTML=`<div class="verdict amber">Безопасного кандидата не найдено</div><div class="sub">Ни одна из проверенных пар одновременно не прошла порог оценки, фильтры риска и положительный исторический результат после комиссии. Программа не будет искусственно назначать победителя.</div>`;
+    }
+    $('results').innerHTML=results.slice(0,15).map(renderCandidate).join('');
+    setStatus(`Готово. Данные Bybit получены ${stamp}. Сканируются только Bybit Spot USDT-пары.`,100);
+  }catch(error){
+    $('summary').textContent='Сканирование не завершено.';
+    $('results').innerHTML=`<div class="error">${escapeHTML(error.message)}</div><div class="note">Если API Bybit не отвечает в браузере или соединение блокируется сетью, попробуй повторить позже. Программа не подменяет недоступные данные чужими котировками.</div>`;
+    $('best').innerHTML='';
+    setStatus('Ошибка: '+error.message);
+  }finally{
+    $('scan').disabled=false;
+    setTimeout(()=>$('progress').style.display='none',1200);
+  }
+}
+loadSettings();
+$('scan').addEventListener('click',scan);
+</script>
+</body>
+</html>
